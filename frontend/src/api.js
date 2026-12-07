@@ -13,7 +13,9 @@ async function request(path, options = {}) {
     });
 
     if (!response.ok) {
-        throw new Error(`Server error: ${response.status}`);
+        // API-ul propriu răspunde cu { error: "..." }
+        const body = await response.json().catch(() => ({}));
+        throw new Error(body.error || `Server error: ${response.status}`);
     }
 
     if (response.status === 204) {

@@ -27,11 +27,12 @@ Details per stage: see the `ai-log/` folder.
 
 ## How to run
 **Stage 1 & 2:** Open index.html in a browser. No build step, no server.
-**Stage 3+ (React):** 
-cd frontend
-npm install
-npm run dev
-Then open the address printed in the terminal (http://localhost:5173).
+**Stage 9+ (React + Express):**
+
+    cd backend && npm install && npm run dev     # terminal 1, port 3001
+    cd frontend && npm install && npm run dev    # terminal 2, port 5173
+
+Then open http://localhost:5173.
 
 ## Stage 2: data logic
 Plain JavaScript, no DOM. galerie.js holds the array and the functions that read and change it. Results are printed in the browser console (F12).
@@ -139,7 +140,8 @@ Implemented features:
 - [x] Stage 6: data from a mock API
 - [x] Stage 7: form and validation
 - [x] Stage 8: routing and detail page
-- [ ] Stage 9: own backend with Express
+- [x] Stage 9: own backend with Express
+- [ ] Stage 10: MariaDB and full CRUD
 
 ## Stage 8: routing and detail page
 
@@ -160,3 +162,42 @@ keeps only the color variables and the shared classes.
 | S8-R6 | data-testid attributes from tables 7.3 and 8.2; detail route /opere/:id | https://github.com/MoraruTeodora/tw-galerie-arta/blob/b66741a9011b93e49b33a96d7c9cbb34fbfbdf02/frontend/src/components/Layout.jsx#L61, https://github.com/MoraruTeodora/tw-galerie-arta/blob/b66741a9011b93e49b33a96d7c9cbb34fbfbdf02/frontend/src/components/OperaCard.jsx#L42, https://github.com/MoraruTeodora/tw-galerie-arta/blob/b66741a9011b93e49b33a96d7c9cbb34fbfbdf02/frontend/src/pages/OperaDetaliuPage.jsx#L58-L63, https://github.com/MoraruTeodora/tw-galerie-arta/blob/b66741a9011b93e49b33a96d7c9cbb34fbfbdf02/frontend/src/pages/NotFoundPage.jsx#L5 | querySelector in the console |
 | S8-R7 | README Stage 8 section + AI log | https://github.com/MoraruTeodora/tw-galerie-arta/blob/b66741a9011b93e49b33a96d7c9cbb34fbfbdf02/README.md, https://github.com/MoraruTeodora/tw-galerie-arta/blob/b66741a9011b93e49b33a96d7c9cbb34fbfbdf02/ai-log/etapa-08.md | read |
 | S8-R7 | README Stage 8 section + AI log | README.md, ai-log/etapa-08.md | read |
+
+## Stage 9: own backend
+
+json-server is gone. The API is an Express server in `backend/`, with REST
+routes for `/opere`, server side validation and CORS. Data is still kept in
+memory and resets on restart.
+
+- `backend/src/server.js` starts the server on `PORT` (default 3001)
+- `backend/src/app.js` holds the middleware (`cors`, `express.json`), the `/health` route, the 404 route and the central error handler
+- `backend/src/routes/opere.js` holds the five routes (GET list, GET by id, POST, PATCH, DELETE)
+- `backend/src/validation.js` validates the artwork and keeps only the known fields (whitelist); `TIPURI` and `CATEGORII` match `frontend/src/constants.js`
+
+Errors always have the form `{ "error": "..." }`, and the frontend shows that message.
+
+Testing with curl:
+
+    curl -s -w ' -> %{http_code}\n' http://localhost:3001/opere
+    curl -s -w ' -> %{http_code}\n' -X POST http://localhost:3001/opere \
+      -H "Content-Type: application/json" \
+      -d '{"titlu":"From curl","artist":"Test Artist","an":2020,"tip":"Painting","categorie":"Contemporary","imagine":"/ganditorul.jpg"}'
+    curl -s -w ' -> %{http_code}\n' -X POST http://localhost:3001/opere \
+      -H "Content-Type: application/json" -d '{"titlu":""}'
+    curl -s -w ' -> %{http_code}\n' -X PATCH http://localhost:3001/opere/6 \
+      -H "Content-Type: application/json" -d '{"expusa":true}'
+    curl -s -w ' -> %{http_code}\n' http://localhost:3001/opere/999
+    curl -s -w ' -> %{http_code}\n' -X DELETE http://localhost:3001/opere/6
+
+Expected codes: 200, 201, 400, 200, 404, 204.
+
+## Stage 9 Checklist
+| ID | Requirement | Where (permalink) | How to check |
+| :--- | :--- | :--- | :--- |
+| S9-R1 | npm run dev in backend/ starts the API on 3001 | backend/package.json, backend/src/server.js | run it, open /health |
+| S9-R2 | all five routes answer with the right codes | backend/src/routes/opere.js | curl commands from README |
+| S9-R3 | invalid data returns 400 with a clear message | backend/src/validation.js | POST with empty title |
+| S9-R4 | React app works with json-server removed | frontend/package.json, frontend/src/api.js | stop everything but backend |
+| S9-R5 | no CORS errors in the browser console | backend/src/app.js (cors) | open console |
+| S9-R6 | README Stage 9 section + AI log | README.md, ai-log/etapa-09.md | read |
+| S9-R7 | commit "Stage 9" pushed | *[Add link to Stage 9 commit here]* | commit history |

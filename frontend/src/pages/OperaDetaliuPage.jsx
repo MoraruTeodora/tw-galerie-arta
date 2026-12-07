@@ -4,7 +4,7 @@ import { fetchOpera } from "../api.js";
 import styles from "./OperaDetaliuPage.module.css";
 
 export default function OperaDetaliuPage() {
-    const { id } = useParams(); // text din URL, de exemplu "3"
+    const { id } = useParams(); 
 
     // id-ul din rezultat arată pentru ce adresă s-a încărcat opera,
     // ca la schimbarea adresei să nu se afișeze o operă veche

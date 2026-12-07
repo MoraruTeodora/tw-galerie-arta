@@ -1,0 +1,22 @@
+.list {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.reset {
+    width: auto;
+    margin: 24px 0 0;
+    padding: 8px 16px;
+    border: 1px solid var(--accent-color);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--accent-color);
+    font: inherit;
+    cursor: pointer;
+}
+
+.reset:hover {
+    background: var(--accent-color);
+    color: #fff;
+}

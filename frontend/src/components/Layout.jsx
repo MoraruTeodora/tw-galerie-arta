@@ -63,6 +63,10 @@ export default function Layout() {
                         Gallery
                     </NavLink>
 
+                    <NavLink to="/licitatii" className={navClass}>
+                        Auctions
+                    </NavLink>
+
                     <NavLink to="/despre" className={navClass}>
                         About
                     </NavLink>

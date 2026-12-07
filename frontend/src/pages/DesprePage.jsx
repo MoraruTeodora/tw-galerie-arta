@@ -13,7 +13,7 @@ export default function DesprePage() {
                 ones, change their display status and delete them.
             </p>
 
-            <p>Stack: React, Vite, React Router, json-server.</p>
+            <p>Stack: React, Vite, React Router, Node.js and Express.</p>
         </section>
     );
 }

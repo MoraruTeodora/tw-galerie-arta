@@ -128,7 +128,7 @@ export default function OperePage() {
                 {error && (
                     <p className="error" data-testid="error">
                         Could not load the data: {error}.
-                        Is <code>npm run api</code> running?
+                        Is the backend (<code>npm run dev</code> in <code>backend/</code>) running?
                     </p>
                 )}
 
